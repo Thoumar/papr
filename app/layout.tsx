@@ -1,12 +1,12 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { lexend } from "./fonts";
+import PostHogWrapper from "./posthog/posthog-wrapper";
 
 import "./app.sass";
-
-import PostHogWrapper from "./posthog/posthog-wrapper";
 
 export const metadata: Metadata = {
   title: "Papr",
@@ -118,6 +118,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={lexend.className}>
         <PostHogWrapper>{children}</PostHogWrapper>
+        <Analytics />
       </body>
     </html>
   );
